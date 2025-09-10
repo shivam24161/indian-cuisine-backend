@@ -99,34 +99,44 @@ export class DishService {
    * @param limit - Maximum suggestions (default: 10)
    * @returns Array of suggestion objects or strings
    */
-  autosuggest(q: string, by: "name" | "ingredient" | "origin" = "name", limit = 10) {
+  
+  autosuggest(q: string, by: "name" | "ingredient" | "origin" | "state" = "name", limit = 10) {
     const term = q.trim().toLowerCase();
-    
-    // Return empty array for empty queries
     if (!term) return [];
-    
+
     if (by === "name") {
-      // Return dish names with IDs for navigation
+      // Name search (already working)
       return this.repo.searchByNamePrefix(term, limit)
         .map(d => ({ id: d.id, name: d.name }));
-    } else if (by === "ingredient") {
-      // Return unique ingredient names
-      const matches = this.repo.all()
-        .flatMap(d => d.ingredients)
-        .filter(ing => ing.startsWith(term));
-      const unique = Array.from(new Set(matches)).slice(0, limit);
-      return unique;
-    } else if (by === "origin") {
-      // Return unique origin names
-      const matches = this.repo.all()
-        .map(d => d.origin || "")
-        .filter(o => o && o.toLowerCase().startsWith(term));
-      const unique = Array.from(new Set(matches)).slice(0, limit);
-      return unique;
     }
-    
+
+    if (by === "ingredient") {
+      // Find dishes containing this ingredient
+      return this.repo.all()
+        .filter(dish => dish.ingredients.some(ing => ing.includes(term)))
+        .slice(0, limit)
+        .map(d => ({ id: d.id, name: d.name }));
+    }
+
+    if (by === "origin") {
+      // Find dishes matching origin
+      return this.repo.all()
+        .filter(dish => (dish.origin || "").toLowerCase().includes(term))
+        .slice(0, limit)
+        .map(d => ({ id: d.id, name: d.name }));
+    }
+
+    if (by === "state") {
+      return this.repo.all()
+        .filter(dish => (dish.state || "").toLowerCase().includes(term))
+        .slice(0, limit)
+        .map(d => ({ id: d.id, name: d.name }));
+    }
+
+
     return [];
   }
+
 
   /**
    * Search Dishes by Query
@@ -141,27 +151,27 @@ export class DishService {
    */
   search(q: string, fields: ("name" | "ingredient" | "origin")[] = ["name", "ingredient", "origin"], limit = 50) {
     const term = q.trim().toLowerCase();
-    
+
     // Return empty array for empty queries
     if (!term) return [];
-    
+
     // Use Map to avoid duplicate results
     const resultsSet = new Map<string, Dish>();
 
     // Search through all dishes
     for (const dish of this.repo.all()) {
       let matched = false;
-      
+
       // Check each specified field for matches
       if (fields.includes("name") && dish.name.toLowerCase().includes(term)) {
         matched = true;
       }
-      if (!matched && fields.includes("ingredient") && 
-          dish.ingredients.some(i => i.includes(term))) {
+      if (!matched && fields.includes("ingredient") &&
+        dish.ingredients.some(i => i.includes(term))) {
         matched = true;
       }
-      if (!matched && fields.includes("origin") && 
-          (dish.origin || "").toLowerCase().includes(term)) {
+      if (!matched && fields.includes("origin") &&
+        (dish.origin || "").toLowerCase().includes(term)) {
         matched = true;
       }
 
@@ -171,7 +181,7 @@ export class DishService {
         if (resultsSet.size >= limit) break;
       }
     }
-    
+
     return Array.from(resultsSet.values());
   }
 
@@ -189,9 +199,9 @@ export class DishService {
     const normalized = ingredients
       .map(i => i.toLowerCase().trim())
       .filter(Boolean);
-    
+
     if (normalized.length === 0) return [];
-    
+
     return this.repo.findByIngredientsSet(normalized);
   }
 
@@ -210,9 +220,9 @@ export class DishService {
     const normalized = ingredients
       .map(i => i.toLowerCase().trim())
       .filter(Boolean);
-    
+
     if (normalized.length === 0) return [];
-    
+
     return this.repo.findByIngredientsSet(normalized, match);
   }
 
@@ -227,12 +237,12 @@ export class DishService {
   getAllIngredients(): string[] {
     const allIngredients = this.repo.all()
       .flatMap(dish => dish.ingredients);
-    
+
     // Create unique set and sort alphabetically
     const unique = Array.from(new Set(
       allIngredients.map(ing => ing.toLowerCase().trim())
     )).sort();
-    
+
     return unique;
   }
 }
