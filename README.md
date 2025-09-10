@@ -2,6 +2,12 @@
 
 A robust Node.js/Express.js REST API for exploring Indian cuisine with advanced search, filtering, and recommendation features.
 
+To run this app , click on this url - https://react-indian-cuisine.netlify.app/
+FIrst register yourself and then signin .
+When you signin with the correct details then you will be redirected to main list page .
+Where ypu can do different - different actions .
+And when you click on any dish name then details of that list will get opens.
+
 ## 📋 Table of Contents
 
 - [Features](#-features)
@@ -66,20 +72,6 @@ A robust Node.js/Express.js REST API for exploring Indian cuisine with advanced 
 - **Repository Pattern** - Clean data access
 - **Service Layer** - Business logic separation
 
-## 📋 Prerequisites
-
-Before running this API, ensure you have the following installed:
-
-### **Required Software**
-- **Node.js** (v16.0.0 or higher)
-- **npm** (v7.0.0 or higher) or **yarn** (v1.22.0 or higher)
-- **Git** (for version control)
-
-### **System Requirements**
-- **RAM**: Minimum 2GB (4GB recommended)
-- **Storage**: At least 100MB free space
-- **OS**: Windows, macOS, or Linux
-
 ## 🚀 Installation
 
 ### **1. Clone the Repository**
@@ -96,45 +88,6 @@ npm install
 # Or using yarn
 yarn install
 ```
-
-### **3. Verify Installation**
-```bash
-# Check if all dependencies are installed
-npm list
-
-# Verify Node.js and npm versions
-node --version
-npm --version
-```
-
-## ⚙️ Configuration
-
-### **Environment Variables**
-Create a `.env` file in the root directory (optional):
-
-```env
-# Server Configuration
-PORT=3000
-NODE_ENV=development
-
-# Data Configuration
-CSV_PATH=indian_food.csv
-
-# CORS Configuration
-CORS_ORIGIN=http://localhost:5173
-```
-
-### **CSV Data Configuration**
-The API loads data from `indian_food.csv` by default. You can:
-- Use the provided CSV file (recommended)
-- Specify a custom CSV path via environment variable
-- Modify the CSV file structure (see Data Model section)
-
-### **CORS Configuration**
-The API is configured to allow requests from:
-- `http://localhost:5173` (default frontend port)
-- All origins in development mode
-- Configure specific origins in production
 
 ## 🏃‍♂️ Running the API
 
@@ -159,21 +112,6 @@ npm run build
 
 # Start the production server
 npm start
-```
-
-### **Available Scripts**
-```bash
-# Development server with hot reload
-npm run dev
-
-# Build TypeScript to JavaScript
-npm run build
-
-# Start production server
-npm start
-
-# Type checking
-npx tsc --noEmit
 ```
 
 ## 📚 API Documentation
@@ -468,59 +406,6 @@ export PORT=3000
 # Set CSV path
 export CSV_PATH=./data/indian_food.csv
 ```
-
-## 🔧 Troubleshooting
-
-### **Common Issues**
-
-#### **Build Errors**
-```bash
-# Clear node_modules and reinstall
-rm -rf node_modules package-lock.json
-npm install
-
-# Check TypeScript configuration
-npx tsc --noEmit
-```
-
-#### **CSV Loading Issues**
-- Verify CSV file exists and is readable
-- Check CSV file format and encoding
-- Ensure proper column headers
-- Validate data consistency
-
-#### **Memory Issues**
-- Monitor memory usage with large datasets
-- Consider implementing data pagination
-- Optimize data structures if needed
-
-#### **CORS Issues**
-- Verify CORS configuration
-- Check frontend URL in CORS settings
-- Ensure proper headers in requests
-
-### **Debug Mode**
-Enable debug logging by setting:
-```bash
-export DEBUG=indian-food-api:*
-```
-
-### **Performance Monitoring**
-```bash
-# Monitor memory usage
-node --inspect src/server.ts
-
-# Profile CPU usage
-node --prof src/server.ts
-```
-
-## 📞 Support
-
-### **Getting Help**
-- Check the troubleshooting section above
-- Review server logs for error details
-- Ensure all prerequisites are met
-- Verify CSV data format and accessibility
 
 ### **Development Resources**
 - [Node.js Documentation](https://nodejs.org/docs/)
